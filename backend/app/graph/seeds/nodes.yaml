@@ -1,0 +1,313 @@
+# Financial Knowledge Graph - Seed Nodes
+# ~35 nodes across all categories with bilingual names/descriptions
+
+# ── Macro Indicators ────────────────────────────────────────────────────────
+
+- id: fed_funds_rate
+  name: Federal Funds Rate
+  name_cn: 联邦基金利率
+  category: macro_indicator
+  symbol: FEDFUNDS
+  data_source: fred
+  description: The interest rate at which depository institutions lend reserve balances to other depository institutions overnight.
+  description_cn: 美联储联邦基金目标利率，美国货币政策的核心工具，影响全球资产定价。
+
+- id: us_cpi
+  name: US CPI (YoY)
+  name_cn: 美国CPI同比
+  category: macro_indicator
+  symbol: CPIAUCSL
+  data_source: fred
+  description: Consumer Price Index year-over-year change, the primary measure of US inflation.
+  description_cn: 美国消费者价格指数同比变化，衡量通胀的核心指标。
+
+- id: us_pmi
+  name: US Manufacturing PMI
+  name_cn: 美国制造业PMI
+  category: macro_indicator
+  symbol: ISM-MAN_PMI
+  data_source: fred
+  description: ISM Manufacturing Purchasing Managers Index. Above 50 signals expansion.
+  description_cn: ISM制造业采购经理人指数，高于50代表扩张，是经济先行指标。
+
+- id: nonfarm_payrolls
+  name: US Nonfarm Payrolls
+  name_cn: 美国非农就业
+  category: macro_indicator
+  symbol: PAYEMS
+  data_source: fred
+  description: Monthly change in US non-farm employment. A key labor market indicator.
+  description_cn: 美国月度非农就业人数变化，劳动力市场的核心指标。
+
+- id: us_gdp
+  name: US GDP Growth (QoQ)
+  name_cn: 美国GDP季环比
+  category: macro_indicator
+  symbol: GDP
+  data_source: fred
+  description: US real GDP quarterly annualized growth rate.
+  description_cn: 美国实际GDP季度年化环比增长率。
+
+# ── Currencies ──────────────────────────────────────────────────────────────
+
+- id: dxy
+  name: US Dollar Index
+  name_cn: 美元指数
+  category: currency
+  symbol: DX-Y.NYB
+  data_source: yahoo_finance
+  description: Trade-weighted index of the US dollar against a basket of six major currencies.
+  description_cn: 美元对一篮子六种主要货币的贸易加权指数。
+
+- id: usd_cny
+  name: USD/CNY
+  name_cn: 美元/人民币
+  category: currency
+  symbol: USDCNY=X
+  data_source: yahoo_finance
+  description: US Dollar to Chinese Yuan exchange rate.
+  description_cn: 美元兑人民币汇率，反映中美经济关系。
+
+- id: usd_jpy
+  name: USD/JPY
+  name_cn: 美元/日元
+  category: currency
+  symbol: USDJPY=X
+  data_source: yahoo_finance
+  description: US Dollar to Japanese Yen exchange rate.
+  description_cn: 美元兑日元汇率，日元常被视为避险货币。
+
+- id: eur_usd
+  name: EUR/USD
+  name_cn: 欧元/美元
+  category: currency
+  symbol: EURUSD=X
+  data_source: yahoo_finance
+  description: Euro to US Dollar exchange rate.
+  description_cn: 欧元兑美元汇率，全球交易量最大的货币对。
+
+- id: gbp_usd
+  name: GBP/USD
+  name_cn: 英镑/美元
+  category: currency
+  symbol: GBPUSD=X
+  data_source: yahoo_finance
+  description: British Pound to US Dollar exchange rate.
+  description_cn: 英镑兑美元汇率。
+
+# ── Bonds ───────────────────────────────────────────────────────────────────
+
+- id: us_2y_treasury
+  name: US 2Y Treasury Yield
+  name_cn: 美国2年期国债收益率
+  category: bond
+  symbol: ^IRX
+  data_source: yahoo_finance
+  description: Yield on the 2-year US Treasury note, sensitive to Fed policy expectations.
+  description_cn: 美国2年期国债收益率，对美联储政策预期最为敏感。
+
+- id: us_10y_treasury
+  name: US 10Y Treasury Yield
+  name_cn: 美国10年期国债收益率
+  category: bond
+  symbol: ^TNX
+  data_source: yahoo_finance
+  description: Yield on the 10-year US Treasury note, the global risk-free rate benchmark.
+  description_cn: 美国10年期国债收益率，全球无风险利率基准。
+
+- id: us_30y_treasury
+  name: US 30Y Treasury Yield
+  name_cn: 美国30年期国债收益率
+  category: bond
+  symbol: ^TYX
+  data_source: yahoo_finance
+  description: Yield on the 30-year US Treasury bond, reflects long-term inflation expectations.
+  description_cn: 美国30年期国债收益率，反映长期通胀预期。
+
+- id: us_2s10s_spread
+  name: US 2s10s Yield Spread
+  name_cn: 美国2-10年利差
+  category: bond
+  symbol: T10Y2Y
+  data_source: fred
+  description: Spread between 10Y and 2Y Treasury yields. Inversion historically signals recession.
+  description_cn: 10年期与2年期国债收益率之差，倒挂常预示经济衰退。
+
+- id: cn_10y_bond
+  name: China 10Y Gov Bond Yield
+  name_cn: 中国10年期国债收益率
+  category: bond
+  symbol: CN10Y
+  data_source: yahoo_finance
+  description: Yield on China's 10-year government bond.
+  description_cn: 中国10年期国债收益率，反映中国货币政策和经济预期。
+
+# ── Commodities ─────────────────────────────────────────────────────────────
+
+- id: gold
+  name: Gold
+  name_cn: 黄金
+  category: commodity
+  symbol: GC=F
+  data_source: yahoo_finance
+  description: Gold futures price (COMEX). The quintessential safe-haven and inflation hedge.
+  description_cn: 黄金期货价格，最经典的避险和抗通胀资产。
+
+- id: silver
+  name: Silver
+  name_cn: 白银
+  category: commodity
+  symbol: SI=F
+  data_source: yahoo_finance
+  description: Silver futures price. Both a precious metal and industrial commodity.
+  description_cn: 白银期货价格，兼具贵金属和工业金属属性。
+
+- id: copper
+  name: Copper
+  name_cn: 铜
+  category: commodity
+  symbol: HG=F
+  data_source: yahoo_finance
+  description: Copper futures price. Known as "Dr. Copper" for its economic forecasting ability.
+  description_cn: 铜期货价格，因其对经济的预测能力被称为"铜博士"。
+
+- id: platinum
+  name: Platinum
+  name_cn: 铂金
+  category: commodity
+  symbol: PL=F
+  data_source: yahoo_finance
+  description: Platinum futures price. Used in auto catalysts and jewelry.
+  description_cn: 铂金期货价格，主要用于汽车催化剂和珠宝。
+
+- id: wti_crude
+  name: WTI Crude Oil
+  name_cn: WTI原油
+  category: commodity
+  symbol: CL=F
+  data_source: yahoo_finance
+  description: West Texas Intermediate crude oil futures. The US oil benchmark.
+  description_cn: WTI原油期货，美国原油基准价格。
+
+- id: brent_crude
+  name: Brent Crude Oil
+  name_cn: 布伦特原油
+  category: commodity
+  symbol: BZ=F
+  data_source: yahoo_finance
+  description: Brent crude oil futures. The international oil benchmark.
+  description_cn: 布伦特原油期货，国际原油基准价格。
+
+- id: natural_gas
+  name: Natural Gas
+  name_cn: 天然气
+  category: commodity
+  symbol: NG=F
+  data_source: yahoo_finance
+  description: Henry Hub natural gas futures price.
+  description_cn: 亨利港天然气期货价格。
+
+# ── Stock Indices ───────────────────────────────────────────────────────────
+
+- id: sp500
+  name: S&P 500
+  name_cn: 标普500
+  category: stock_index
+  symbol: ^GSPC
+  data_source: yahoo_finance
+  description: S&P 500 index, the benchmark for US large-cap equities.
+  description_cn: 标普500指数，美国大盘股基准。
+
+- id: nasdaq
+  name: NASDAQ Composite
+  name_cn: 纳斯达克综合指数
+  category: stock_index
+  symbol: ^IXIC
+  data_source: yahoo_finance
+  description: NASDAQ Composite index, tech-heavy US equity benchmark.
+  description_cn: 纳斯达克综合指数，以科技股为主的美股基准。
+
+- id: shanghai_composite
+  name: Shanghai Composite
+  name_cn: 上证综指
+  category: stock_index
+  symbol: "000001.SS"
+  data_source: yahoo_finance
+  description: Shanghai Stock Exchange Composite Index.
+  description_cn: 上海证券交易所综合指数。
+
+- id: csi300
+  name: CSI 300
+  name_cn: 沪深300
+  category: stock_index
+  symbol: "000300.SS"
+  data_source: yahoo_finance
+  description: CSI 300 index tracking the top 300 stocks on Shanghai and Shenzhen exchanges.
+  description_cn: 沪深300指数，追踪沪深两市最大的300只股票。
+
+- id: nikkei225
+  name: Nikkei 225
+  name_cn: 日经225
+  category: stock_index
+  symbol: ^N225
+  data_source: yahoo_finance
+  description: Nikkei 225, Japan's premier stock market index.
+  description_cn: 日经225指数，日本最重要的股票市场指数。
+
+- id: dax
+  name: DAX 40
+  name_cn: 德国DAX指数
+  category: stock_index
+  symbol: ^GDAXI
+  data_source: yahoo_finance
+  description: DAX 40 index of the largest German companies on the Frankfurt Stock Exchange.
+  description_cn: 法兰克福证券交易所最大40家德国企业指数。
+
+# ── Sector ETFs ─────────────────────────────────────────────────────────────
+
+- id: xle_energy
+  name: Energy Select Sector ETF (XLE)
+  name_cn: 能源板块ETF
+  category: sector_etf
+  symbol: XLE
+  data_source: yahoo_finance
+  description: SPDR Energy Select Sector ETF, tracks US energy companies.
+  description_cn: 标普能源精选行业ETF，追踪美国能源板块。
+
+- id: xlf_financials
+  name: Financial Select Sector ETF (XLF)
+  name_cn: 金融板块ETF
+  category: sector_etf
+  symbol: XLF
+  data_source: yahoo_finance
+  description: SPDR Financial Select Sector ETF, tracks US financial companies.
+  description_cn: 标普金融精选行业ETF，追踪美国金融板块。
+
+- id: xlk_tech
+  name: Technology Select Sector ETF (XLK)
+  name_cn: 科技板块ETF
+  category: sector_etf
+  symbol: XLK
+  data_source: yahoo_finance
+  description: SPDR Technology Select Sector ETF, tracks US tech companies.
+  description_cn: 标普科技精选行业ETF，追踪美国科技板块。
+
+# ── Crypto ──────────────────────────────────────────────────────────────────
+
+- id: bitcoin
+  name: Bitcoin
+  name_cn: 比特币
+  category: crypto
+  symbol: BTC-USD
+  data_source: yahoo_finance
+  description: Bitcoin, the first and largest cryptocurrency by market cap.
+  description_cn: 比特币，市值最大的加密货币。
+
+- id: ethereum
+  name: Ethereum
+  name_cn: 以太坊
+  category: crypto
+  symbol: ETH-USD
+  data_source: yahoo_finance
+  description: Ethereum, the leading smart-contract platform cryptocurrency.
+  description_cn: 以太坊，最大的智能合约平台加密货币。

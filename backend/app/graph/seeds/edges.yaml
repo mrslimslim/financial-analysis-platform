@@ -1,0 +1,513 @@
+# Financial Knowledge Graph - Seed Edges
+# ~55 edges with weights, confidence, lag_days, bilingual descriptions
+# weight > 0: positive correlation / same direction
+# weight < 0: negative correlation / inverse direction
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Fed Funds Rate transmission chains
+# ═══════════════════════════════════════════════════════════════════════════
+
+- source: fed_funds_rate
+  target: dxy
+  relation: causal
+  weight: 0.75
+  confidence: 0.90
+  lag_days: 1
+  description: Rate hikes strengthen the dollar by attracting capital inflows.
+  description_cn: 加息通过吸引资本流入推升美元。
+
+- source: fed_funds_rate
+  target: us_2y_treasury
+  relation: causal
+  weight: 0.85
+  confidence: 0.95
+  lag_days: 0
+  description: Short-term yields closely track the fed funds rate.
+  description_cn: 短期国债收益率紧密跟踪联邦基金利率。
+
+- source: fed_funds_rate
+  target: us_10y_treasury
+  relation: causal
+  weight: 0.60
+  confidence: 0.80
+  lag_days: 5
+  description: Rate changes transmit to long-term yields with a lag, modulated by inflation expectations.
+  description_cn: 利率变动传导至长期收益率，受通胀预期调节。
+
+- source: fed_funds_rate
+  target: gold
+  relation: negative_correlation
+  weight: -0.70
+  confidence: 0.85
+  lag_days: 3
+  description: Higher rates increase the opportunity cost of holding non-yielding gold.
+  description_cn: 加息提高持有无息黄金的机会成本，利空黄金。
+
+- source: fed_funds_rate
+  target: sp500
+  relation: negative_correlation
+  weight: -0.50
+  confidence: 0.75
+  lag_days: 7
+  description: Rate hikes raise discount rates, compressing equity valuations.
+  description_cn: 加息提高折现率，压缩股票估值。
+
+- source: fed_funds_rate
+  target: bitcoin
+  relation: negative_correlation
+  weight: -0.55
+  confidence: 0.70
+  lag_days: 5
+  description: Tighter monetary policy reduces risk appetite, hurting crypto.
+  description_cn: 货币紧缩降低风险偏好，利空加密货币。
+
+- source: fed_funds_rate
+  target: nasdaq
+  relation: negative_correlation
+  weight: -0.60
+  confidence: 0.80
+  lag_days: 5
+  description: Growth/tech stocks are especially sensitive to rate hikes due to long-duration cash flows.
+  description_cn: 成长/科技股因久期长对加息尤为敏感。
+
+- source: fed_funds_rate
+  target: usd_cny
+  relation: causal
+  weight: 0.55
+  confidence: 0.70
+  lag_days: 3
+  description: US rate hikes widen the rate differential, pushing USD/CNY higher.
+  description_cn: 美国加息扩大利差，推升美元兑人民币。
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Dollar (DXY) transmission chains
+# ═══════════════════════════════════════════════════════════════════════════
+
+- source: dxy
+  target: gold
+  relation: negative_correlation
+  weight: -0.80
+  confidence: 0.90
+  lag_days: 1
+  description: Dollar strength makes gold more expensive in other currencies, reducing demand.
+  description_cn: 美元走强令黄金以其他货币计价更贵，抑制需求。
+
+- source: dxy
+  target: wti_crude
+  relation: negative_correlation
+  weight: -0.55
+  confidence: 0.75
+  lag_days: 2
+  description: A stronger dollar pressures dollar-denominated commodities.
+  description_cn: 美元走强压制以美元计价的大宗商品。
+
+- source: dxy
+  target: brent_crude
+  relation: negative_correlation
+  weight: -0.50
+  confidence: 0.75
+  lag_days: 2
+  description: Dollar strength weighs on international oil prices.
+  description_cn: 美元走强打压国际原油价格。
+
+- source: dxy
+  target: copper
+  relation: negative_correlation
+  weight: -0.50
+  confidence: 0.70
+  lag_days: 2
+  description: Stronger dollar reduces commodity demand in non-USD economies.
+  description_cn: 美元走强降低非美经济体的大宗商品需求。
+
+- source: dxy
+  target: eur_usd
+  relation: negative_correlation
+  weight: -0.95
+  confidence: 0.98
+  lag_days: 0
+  description: EUR/USD moves inversely to the dollar index (euro has ~57% weight in DXY).
+  description_cn: 欧元/美元与美元指数高度负相关（欧元占DXY约57%权重）。
+
+- source: dxy
+  target: usd_jpy
+  relation: positive_correlation
+  weight: 0.70
+  confidence: 0.80
+  lag_days: 0
+  description: Dollar strength drives USD/JPY higher.
+  description_cn: 美元走强推升美元/日元。
+
+- source: dxy
+  target: bitcoin
+  relation: negative_correlation
+  weight: -0.50
+  confidence: 0.65
+  lag_days: 2
+  description: Strong dollar environment dampens speculative crypto demand.
+  description_cn: 强美元环境抑制投机性加密货币需求。
+
+- source: dxy
+  target: sp500
+  relation: negative_correlation
+  weight: -0.35
+  confidence: 0.60
+  lag_days: 3
+  description: An overly strong dollar hurts US multinational earnings.
+  description_cn: 美元过度走强损害美国跨国企业盈利。
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Precious metals chain
+# ═══════════════════════════════════════════════════════════════════════════
+
+- source: gold
+  target: silver
+  relation: positive_correlation
+  weight: 0.85
+  confidence: 0.90
+  lag_days: 0
+  description: Silver is highly correlated with gold as a fellow precious metal.
+  description_cn: 白银作为贵金属与黄金高度正相关。
+
+- source: gold
+  target: platinum
+  relation: positive_correlation
+  weight: 0.60
+  confidence: 0.70
+  lag_days: 1
+  description: Platinum follows gold as part of the precious metals complex.
+  description_cn: 铂金作为贵金属跟随黄金走势。
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Energy chain
+# ═══════════════════════════════════════════════════════════════════════════
+
+- source: wti_crude
+  target: brent_crude
+  relation: positive_correlation
+  weight: 0.95
+  confidence: 0.98
+  lag_days: 0
+  description: WTI and Brent are highly co-integrated oil benchmarks.
+  description_cn: WTI与布伦特高度协整。
+
+- source: wti_crude
+  target: xle_energy
+  relation: positive_correlation
+  weight: 0.85
+  confidence: 0.90
+  lag_days: 1
+  description: Energy stocks directly benefit from higher oil prices.
+  description_cn: 油价上涨直接利好能源板块股票。
+
+- source: wti_crude
+  target: natural_gas
+  relation: positive_correlation
+  weight: 0.40
+  confidence: 0.55
+  lag_days: 5
+  description: Oil and natural gas share some supply-side linkages.
+  description_cn: 原油与天然气在供给端存在一定关联。
+
+- source: xle_energy
+  target: us_cpi
+  relation: causal
+  weight: 0.45
+  confidence: 0.65
+  lag_days: 30
+  description: Energy cost pass-through to headline inflation with a lag.
+  description_cn: 能源成本滞后传导至整体通胀。
+
+- source: wti_crude
+  target: us_cpi
+  relation: causal
+  weight: 0.50
+  confidence: 0.70
+  lag_days: 30
+  description: Oil prices are a major input to CPI via gasoline and transportation costs.
+  description_cn: 油价通过汽油和运输成本影响CPI。
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Bond market chains
+# ═══════════════════════════════════════════════════════════════════════════
+
+- source: us_10y_treasury
+  target: nasdaq
+  relation: negative_correlation
+  weight: -0.60
+  confidence: 0.80
+  lag_days: 1
+  description: Rising long-term yields pressure high-growth tech valuations.
+  description_cn: 长期收益率上升压制高成长科技股估值。
+
+- source: us_10y_treasury
+  target: xlf_financials
+  relation: positive_correlation
+  weight: 0.55
+  confidence: 0.75
+  lag_days: 2
+  description: Higher yields boost bank net interest margins.
+  description_cn: 收益率上升提高银行净息差。
+
+- source: us_10y_treasury
+  target: sp500
+  relation: negative_correlation
+  weight: -0.40
+  confidence: 0.65
+  lag_days: 3
+  description: Rising yields increase the equity discount rate.
+  description_cn: 收益率上升提高股票折现率。
+
+- source: us_10y_treasury
+  target: xlk_tech
+  relation: negative_correlation
+  weight: -0.55
+  confidence: 0.75
+  lag_days: 1
+  description: Tech sector is particularly rate-sensitive due to high valuations.
+  description_cn: 科技板块因高估值对利率特别敏感。
+
+- source: us_10y_treasury
+  target: gold
+  relation: negative_correlation
+  weight: -0.50
+  confidence: 0.70
+  lag_days: 2
+  description: Higher real yields raise the opportunity cost of holding gold.
+  description_cn: 实际收益率上升增加持有黄金的机会成本。
+
+- source: us_2y_treasury
+  target: us_2s10s_spread
+  relation: negative_correlation
+  weight: -0.80
+  confidence: 0.90
+  lag_days: 0
+  description: Rising 2Y yields compress the 2s10s spread.
+  description_cn: 2年期收益率上升压缩期限利差。
+
+- source: us_10y_treasury
+  target: us_2s10s_spread
+  relation: positive_correlation
+  weight: 0.80
+  confidence: 0.90
+  lag_days: 0
+  description: Rising 10Y yields widen the 2s10s spread.
+  description_cn: 10年期收益率上升扩大期限利差。
+
+- source: us_2s10s_spread
+  target: xlf_financials
+  relation: positive_correlation
+  weight: 0.60
+  confidence: 0.75
+  lag_days: 5
+  description: A steeper curve benefits bank profitability.
+  description_cn: 收益率曲线陡峭化利好银行盈利。
+
+# ═══════════════════════════════════════════════════════════════════════════
+# China / EM chains
+# ═══════════════════════════════════════════════════════════════════════════
+
+- source: copper
+  target: csi300
+  relation: positive_correlation
+  weight: 0.50
+  confidence: 0.65
+  lag_days: 3
+  description: Copper demand is a proxy for Chinese industrial activity, benefiting Chinese equities.
+  description_cn: 铜需求是中国工业活动的代理指标，利好A股。
+
+- source: copper
+  target: shanghai_composite
+  relation: positive_correlation
+  weight: 0.45
+  confidence: 0.60
+  lag_days: 3
+  description: Copper prices reflect Chinese economic momentum.
+  description_cn: 铜价反映中国经济动能。
+
+- source: usd_cny
+  target: csi300
+  relation: negative_correlation
+  weight: -0.45
+  confidence: 0.60
+  lag_days: 5
+  description: Yuan depreciation signals capital outflow pressure, weighing on Chinese stocks.
+  description_cn: 人民币贬值信号资本外流压力，利空A股。
+
+- source: usd_cny
+  target: shanghai_composite
+  relation: negative_correlation
+  weight: -0.40
+  confidence: 0.55
+  lag_days: 5
+  description: A weaker yuan hurts sentiment on Chinese equities.
+  description_cn: 人民币走弱打压A股情绪。
+
+- source: cn_10y_bond
+  target: csi300
+  relation: negative_correlation
+  weight: -0.35
+  confidence: 0.55
+  lag_days: 3
+  description: Rising Chinese yields increase funding costs, pressuring equities.
+  description_cn: 中国国债收益率上升增加融资成本，压制股市。
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Crypto chain
+# ═══════════════════════════════════════════════════════════════════════════
+
+- source: bitcoin
+  target: ethereum
+  relation: positive_correlation
+  weight: 0.85
+  confidence: 0.90
+  lag_days: 0
+  description: Ethereum is highly correlated with Bitcoin as the two largest cryptos.
+  description_cn: 以太坊与比特币高度正相关。
+
+- source: sp500
+  target: bitcoin
+  relation: positive_correlation
+  weight: 0.55
+  confidence: 0.65
+  lag_days: 1
+  description: Bitcoin increasingly trades as a risk-on asset alongside equities.
+  description_cn: 比特币越来越像风险资产，与股市同向波动。
+
+- source: gold
+  target: bitcoin
+  relation: positive_correlation
+  weight: 0.30
+  confidence: 0.45
+  lag_days: 5
+  description: Bitcoin is sometimes seen as "digital gold" and a store of value.
+  description_cn: 比特币有时被视为"数字黄金"和价值储存手段。
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Cross-asset and macro linkages
+# ═══════════════════════════════════════════════════════════════════════════
+
+- source: us_cpi
+  target: fed_funds_rate
+  relation: causal
+  weight: 0.65
+  confidence: 0.80
+  lag_days: 30
+  description: Persistent inflation pressures the Fed to raise rates.
+  description_cn: 持续通胀迫使美联储加息。
+
+- source: nonfarm_payrolls
+  target: sp500
+  relation: positive_correlation
+  weight: 0.40
+  confidence: 0.60
+  lag_days: 1
+  description: Strong employment data signals economic strength, boosting equities.
+  description_cn: 强劲就业数据释放经济向好信号，利好股市。
+
+- source: nonfarm_payrolls
+  target: fed_funds_rate
+  relation: causal
+  weight: 0.45
+  confidence: 0.65
+  lag_days: 30
+  description: Strong labor market gives the Fed room to tighten policy.
+  description_cn: 劳动力市场强劲为美联储紧缩提供空间。
+
+- source: us_pmi
+  target: sp500
+  relation: positive_correlation
+  weight: 0.45
+  confidence: 0.65
+  lag_days: 1
+  description: Manufacturing expansion signals corporate earnings growth.
+  description_cn: 制造业扩张信号企业盈利增长。
+
+- source: us_pmi
+  target: copper
+  relation: positive_correlation
+  weight: 0.50
+  confidence: 0.65
+  lag_days: 2
+  description: Manufacturing expansion drives industrial metal demand.
+  description_cn: 制造业扩张拉动工业金属需求。
+
+- source: us_gdp
+  target: sp500
+  relation: positive_correlation
+  weight: 0.55
+  confidence: 0.70
+  lag_days: 5
+  description: GDP growth supports corporate revenues and equity returns.
+  description_cn: GDP增长支撑企业营收和股票回报。
+
+- source: sp500
+  target: nasdaq
+  relation: positive_correlation
+  weight: 0.90
+  confidence: 0.95
+  lag_days: 0
+  description: NASDAQ and S&P 500 are highly correlated US equity benchmarks.
+  description_cn: 纳斯达克与标普500高度相关。
+
+- source: sp500
+  target: dax
+  relation: positive_correlation
+  weight: 0.70
+  confidence: 0.80
+  lag_days: 1
+  description: European markets follow US market direction.
+  description_cn: 欧洲股市跟随美股方向。
+
+- source: sp500
+  target: nikkei225
+  relation: positive_correlation
+  weight: 0.65
+  confidence: 0.75
+  lag_days: 1
+  description: Japanese equities are influenced by US market sentiment.
+  description_cn: 日本股市受美股情绪影响。
+
+- source: usd_jpy
+  target: nikkei225
+  relation: positive_correlation
+  weight: 0.55
+  confidence: 0.70
+  lag_days: 1
+  description: Yen weakness (higher USD/JPY) boosts Japanese exporters and Nikkei.
+  description_cn: 日元走弱（USD/JPY上升）利好日本出口企业和日经指数。
+
+- source: natural_gas
+  target: dax
+  relation: negative_correlation
+  weight: -0.40
+  confidence: 0.55
+  lag_days: 5
+  description: European industry is sensitive to natural gas costs.
+  description_cn: 欧洲工业对天然气成本敏感。
+
+- source: wti_crude
+  target: usd_cny
+  relation: positive_correlation
+  weight: 0.30
+  confidence: 0.50
+  lag_days: 7
+  description: Higher oil prices worsen China's trade balance, pressuring the yuan.
+  description_cn: 油价上涨恶化中国贸易平衡，压制人民币。
+
+- source: us_10y_treasury
+  target: us_30y_treasury
+  relation: positive_correlation
+  weight: 0.90
+  confidence: 0.95
+  lag_days: 0
+  description: Long-end yields move together along the curve.
+  description_cn: 长端收益率沿曲线同向移动。
+
+- source: us_10y_treasury
+  target: cn_10y_bond
+  relation: positive_correlation
+  weight: 0.35
+  confidence: 0.50
+  lag_days: 5
+  description: Global bond yields co-move due to capital flow linkages.
+  description_cn: 全球债券收益率因资本流动联动而同向波动。

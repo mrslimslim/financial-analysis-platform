@@ -1,0 +1,68 @@
+{
+  "app": {
+    "title": "金融分析平台",
+    "subtitle": "AI驱动的宏观经济传导分析"
+  },
+  "nav": {
+    "dashboard": "仪表盘",
+    "analysis": "事件分析",
+    "graph": "知识图谱",
+    "history": "历史记录"
+  },
+  "dashboard": {
+    "title": "市场总览",
+    "recentAnalyses": "最近分析",
+    "marketHeatmap": "市场热力图",
+    "noData": "暂无数据"
+  },
+  "analysis": {
+    "title": "事件分析",
+    "inputPlaceholder": "输入宏观经济事件，例如：美联储加息50个基点...",
+    "submit": "开始分析",
+    "analyzing": "分析中...",
+    "agentThinking": "智能体思考",
+    "transmissionChain": "传导链路",
+    "report": "分析报告",
+    "exampleEvents": {
+      "fedRate": "美联储加息50个基点",
+      "chinaGDP": "中国GDP增速降至4%",
+      "oilShock": "原油价格突破120美元/桶",
+      "usdStrength": "美元指数突破110",
+      "bankCrisis": "硅谷银行破产引发银行业危机"
+    }
+  },
+  "graph": {
+    "title": "知识图谱浏览器",
+    "filters": "类别筛选",
+    "categories": {
+      "macro": "宏观指标",
+      "currency": "外汇",
+      "bond": "债券",
+      "commodity": "大宗商品",
+      "stock": "股票",
+      "crypto": "加密货币"
+    },
+    "nodeDetail": "节点详情",
+    "relatedEdges": "关联关系",
+    "priceChart": "价格走势"
+  },
+  "history": {
+    "title": "分析历史",
+    "search": "搜索历史记录...",
+    "noResults": "暂无历史记录",
+    "status": {
+      "completed": "已完成",
+      "processing": "处理中",
+      "failed": "失败"
+    }
+  },
+  "common": {
+    "loading": "加载中...",
+    "error": "发生错误",
+    "retry": "重试",
+    "close": "关闭",
+    "impact": "影响",
+    "confidence": "置信度",
+    "riskLevel": "风险等级"
+  }
+}

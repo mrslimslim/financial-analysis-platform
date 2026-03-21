@@ -1,0 +1,68 @@
+{
+  "app": {
+    "title": "Financial Analysis Platform",
+    "subtitle": "AI-Powered Macro Transmission Analysis"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "analysis": "Analysis",
+    "graph": "Knowledge Graph",
+    "history": "History"
+  },
+  "dashboard": {
+    "title": "Market Overview",
+    "recentAnalyses": "Recent Analyses",
+    "marketHeatmap": "Market Heatmap",
+    "noData": "No data available"
+  },
+  "analysis": {
+    "title": "Event Analysis",
+    "inputPlaceholder": "Enter a macro event, e.g.: Fed raises rates by 50bps...",
+    "submit": "Analyze",
+    "analyzing": "Analyzing...",
+    "agentThinking": "Agent Thinking",
+    "transmissionChain": "Transmission Chain",
+    "report": "Analysis Report",
+    "exampleEvents": {
+      "fedRate": "Fed raises interest rates by 50 basis points",
+      "chinaGDP": "China GDP growth falls to 4%",
+      "oilShock": "Oil prices surge above $120/barrel",
+      "usdStrength": "US Dollar Index breaks above 110",
+      "bankCrisis": "SVB collapse triggers banking crisis"
+    }
+  },
+  "graph": {
+    "title": "Knowledge Graph Explorer",
+    "filters": "Category Filters",
+    "categories": {
+      "macro": "Macro",
+      "currency": "Currency",
+      "bond": "Bond",
+      "commodity": "Commodity",
+      "stock": "Stock",
+      "crypto": "Crypto"
+    },
+    "nodeDetail": "Node Detail",
+    "relatedEdges": "Related Edges",
+    "priceChart": "Price Chart"
+  },
+  "history": {
+    "title": "Analysis History",
+    "search": "Search history...",
+    "noResults": "No history yet",
+    "status": {
+      "completed": "Completed",
+      "processing": "Processing",
+      "failed": "Failed"
+    }
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "retry": "Retry",
+    "close": "Close",
+    "impact": "Impact",
+    "confidence": "Confidence",
+    "riskLevel": "Risk Level"
+  }
+}
